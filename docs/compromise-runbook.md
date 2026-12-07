@@ -36,7 +36,7 @@ Three facts decide every play below:
 
 1. **Freeze the catalog.** Merge nothing — especially Renovate pin-bump
    PRs. Close any open pin bump that touches the suspect plugin.
-2. **Answer one question: did the catalog move, or only a plugin
+1. **Answer one question: did the catalog move, or only a plugin
    repo?**
 
    ```console
@@ -53,9 +53,9 @@ Three facts decide every play below:
    A tag commit that no longer matches the pinned `sha` means the tag
    moved upstream — suspicious, but users are still safe if the pin is
    unchanged.
-3. **Snapshot evidence** before touching anything: `git ls-remote`
+1. **Snapshot evidence** before touching anything: `git ls-remote`
    output, catalog history, the suspect commits, open PR diffs.
-4. **Route:** catalog history clean and pins pointing at reviewed
+1. **Route:** catalog history clean and pins pointing at reviewed
    commits → [Play 2](#play-2--hold-the-line). A merged pin is bad →
    [Play 3](#play-3--roll-back-a-pin). The plugin itself is
    untrustworthy → [Play 4](#play-4--pull-a-plugin). This repository's
@@ -70,14 +70,14 @@ and moved or deleted tags change nothing.
 
 1. Keep the freeze: no pin bumps for that plugin until its repository
    is trusted again.
-2. Clean the plugin repository: rotate its credentials, revert or
+1. Clean the plugin repository: rotate its credentials, revert or
    remove the malicious commits, move tags back to reviewed commits,
    audit collaborators, deploy keys, Actions secrets, and installed
    apps.
-3. Review the window: check whether any pin bump merged while the
+1. Review the window: check whether any pin bump merged while the
    repository was compromised (`git log` from Play 1). If one did,
    switch to [Play 3](#play-3--roll-back-a-pin).
-4. Resume only after a clean audit, and verify the next Renovate PR's
+1. Resume only after a clean audit, and verify the next Renovate PR's
    `sha` against the plugin repository by hand before merging.
 
 ## Play 3 — Roll back a pin ##
@@ -94,9 +94,9 @@ commit that must not run.
 
    Rollback works because updates trigger on any version difference —
    users "update" back to the older pinned release.
-2. Confirm what the restored pin serves: the `sha` in the reverted
+1. Confirm what the restored pin serves: the `sha` in the reverted
    entry must match the last known-good release.
-3. Users on auto-update recover at their next session start. Everyone
+1. Users on auto-update recover at their next session start. Everyone
    else needs a nudge — go to [Play 6](#play-6--communicate) with the
    exposure window (merge time of the bad pin → merge time of the
    revert) and the recovery command:
@@ -105,7 +105,7 @@ commit that must not run.
    claude plugin marketplace update felddy
    ```
 
-4. Treat the bad version as a vulnerability in the plugin repository:
+1. Treat the bad version as a vulnerability in the plugin repository:
    advisory, yanked release notes, and a fixed release once the
    repository is clean.
 
@@ -128,17 +128,17 @@ machines, not just stop updating.
    }
    ```
 
-2. Run `claude plugin validate . --strict` — it rejects a `renames`
+1. Run `claude plugin validate . --strict` — it rejects a `renames`
    chain that doesn't resolve — then merge.
-3. What happens on user machines, at each session start after their
+1. What happens on user machines, at each session start after their
    catalog refreshes: Claude Code compares installs against the catalog
    plus `renames`, uninstalls the plugin from the user, project, and
    local scopes, and lists it under **Needs attention** in `/plugin`.
-4. Know the gaps: installs driven by managed settings are *not*
+1. Know the gaps: installs driven by managed settings are *not*
    removed — notify those administrators directly. Users who never
    refresh the catalog keep the plugin — [Play 6](#play-6--communicate)
    is what reaches them.
-5. After the incident window, decide deliberately whether
+1. After the incident window, decide deliberately whether
    `forceRemoveDeletedPlugins` stays. Leaving it `true` means every
    future entry removal also uninstalls — reasonable policy, but make
    it a choice, not a leftover.
@@ -151,17 +151,17 @@ settings, or an attacker with write access.
 1. **Lock the account:** rotate the GitHub password, re-verify 2FA
    devices, then revoke and reissue personal access tokens and SSH
    keys (`gh auth status` to see what's live).
-2. **Audit the repository:** collaborators, deploy keys, Actions
+1. **Audit the repository:** collaborators, deploy keys, Actions
    secrets, installed GitHub Apps, webhooks, and branch-protection
    changes. Remove anything unexplained.
-3. **Record, then restore.** Note the bad commit SHAs for the
+1. **Record, then restore.** Note the bad commit SHAs for the
    advisory, then restore `main` to the last known-good commit (revert
    PRs, or a force push with protection temporarily lifted).
-4. **Audit the blast radius:** every catalog commit and every pin bump
+1. **Audit the blast radius:** every catalog commit and every pin bump
    since the last known-good state. Each bad pin that merged gets
    [Play 3](#play-3--roll-back-a-pin); each plugin that must die gets
    [Play 4](#play-4--pull-a-plugin).
-5. **If trust in the catalog is burned,** tell users to remove and
+1. **If trust in the catalog is burned,** tell users to remove and
    re-add it — and warn them that removing a marketplace uninstalls
    every plugin installed from it:
 
