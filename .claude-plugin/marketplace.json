@@ -10,9 +10,9 @@
       "description": "Claudeaux: a swamp-seasoned Claude persona and GitHub collaboration conventions \u2014 voice, review workflow, and GitHub App identity helpers.",
       "name": "claudeaux",
       "source": {
-        "ref": "v0.1.0",
+        "ref": "v0.2.0",
         "repo": "felddy/claudeaux-claude-plugin",
-        "sha": "f0110d9bc764b237acb569e661c662289d98a09d",
+        "sha": "086f6406be3c40e14bfcf31b164c007848500a71",
         "source": "github"
       }
     }
