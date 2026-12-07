@@ -1,19 +1,19 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["config:recommended"],
   "customManagers": [
     {
       "customType": "regex",
+      "datasourceTemplate": "github-tags",
       "description": "Bump pinned plugin releases in the marketplace catalog",
-      "managerFilePatterns": ["/^\\.claude-plugin/marketplace\\.json$/"],
-      "matchStrings": [
-        "\"repo\": \"(?<depName>[^\"]+)\",\\s*\"ref\": \"(?<currentValue>v[^\"]+)\",\\s*\"sha\": \"(?<currentDigest>[a-f0-9]{40})\""
+      "managerFilePatterns": [
+        "/^\\.claude-plugin/marketplace\\.json$/"
       ],
-      "datasourceTemplate": "github-tags"
+      "matchStrings": [
+        "\"ref\": \"(?<currentValue>v[^\"]+)\",\\s*\"repo\": \"(?<depName>[^\"]+)\",\\s*\"sha\": \"(?<currentDigest>[a-f0-9]{40})\""
+      ]
     }
   ],
-  "pre-commit": {
-    "description": "Hook revisions here are hand-managed, not synced from a central base; let Renovate bump them",
-    "enabled": true
-  }
+  "extends": [
+    "config:recommended"
+  ]
 }
